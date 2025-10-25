@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HederaYield Protocol - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .wallet-connect {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .stat-card h3 {
+            color: #667eea;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2em;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .action-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .action-card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .oracle-prices {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-top: 30px;
+        }
+
+        .oracle-prices h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .price-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .price-value {
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .connected-wallet {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .connected-wallet .address {
+            font-family: 'Courier New', monospace;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .alert-info {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .alert-warning {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header fade-in">
+            <h1>🚀 HederaYield Protocol</h1>
+            <p>Cross-Chain Yield Aggregation with Multi-Oracle Integration</p>
+        </div>
+
+        <div class="wallet-connect fade-in">
+            <h2 style="margin-bottom: 15px;">Connect Your Wallet</h2>
+            <button id="connectBtn" class="btn">Connect Wallet</button>
+            <div id="walletInfo" class="connected-wallet" style="display: none;">
+                <strong>Connected:</strong> <span class="address" id="walletAddress"></span>
+            </div>
+        </div>
+
+        <div class="alert alert-info fade-in">
+            <strong>ℹ️ Note:</strong> This is a demo interface. Connect your wallet to interact with HederaYield Protocol on Hedera Testnet.
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card fade-in">
+                <h3>Total Value Locked</h3>
+                <div class="value">$0.00</div>
+            </div>
+            <div class="stat-card fade-in">
+                <h3>Average APY</h3>
+                <div class="value">0.0%</div>
+            </div>
+            <div class="stat-card fade-in">
+                <h3>Active Strategies</h3>
+                <div class="value">0</div>
+            </div>
+            <div class="stat-card fade-in">
+                <h3>Your Balance</h3>
+                <div class="value">0.00 HBAR</div>
+            </div>
+        </div>
+
+        <div class="action-cards">
+            <div class="action-card fade-in">
+                <h2>💰 Deposit</h2>
+                <div class="form-group">
+                    <label>Select Token</label>
+                    <select id="depositToken">
+                        <option value="hbar">HBAR</option>
+                        <option value="usdc">USDC</option>
+                        <option value="eth">ETH</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="depositAmount" placeholder="0.00" />
+                </div>
+                <button class="btn" onclick="handleDeposit()" disabled>Deposit</button>
+            </div>
+
+            <div class="action-card fade-in">
+                <h2>💸 Withdraw</h2>
+                <div class="form-group">
+                    <label>Select Token</label>
+                    <select id="withdrawToken">
+                        <option value="hbar">HBAR</option>
+                        <option value="usdc">USDC</option>
+                        <option value="eth">ETH</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="withdrawAmount" placeholder="0.00" />
+                </div>
+                <button class="btn" onclick="handleWithdraw()" disabled>Withdraw</button>
+            </div>
+
+            <div class="action-card fade-in">
+                <h2>🌉 Bridge Assets</h2>
+                <div class="form-group">
+                    <label>Destination Chain</label>
+                    <select id="destChain">
+                        <option value="1">Ethereum</option>
+                        <option value="137">Polygon</option>
+                        <option value="42161">Arbitrum</option>
+                        <option value="10">Optimism</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <input type="number" id="bridgeAmount" placeholder="0.00" />
+                </div>
+                <button class="btn" onclick="handleBridge()" disabled>Bridge</button>
+            </div>
+        </div>
+
+        <div class="oracle-prices fade-in">
+            <h2>📊 Live Oracle Prices</h2>
+            <div class="price-item">
+                <span class="price-label">HBAR/USD</span>
+                <span class="price-value">$0.0523</span>
+            </div>
+            <div class="price-item">
+                <span class="price-label">ETH/USD</span>
+                <span class="price-value">$2,045.32</span>
+            </div>
+            <div class="price-item">
+                <span class="price-label">BTC/USD</span>
+                <span class="price-value">$42,156.78</span>
+            </div>
+            <div style="margin-top: 20px; text-align: center; color: #999; font-size: 0.9em;">
+                Aggregated from Chainlink, Pyth, and Supra oracles
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Contract addresses (replace with your deployed addresses)
+        const CONTRACTS = {
+            vault: '0x0000000000000000000000000000000000000000',
+            oracle: '0x0000000000000000000000000000000000000000',
+            bridge: '0x0000000000000000000000000000000000000000',
+            wrapper: '0x0000000000000000000000000000000000000000'
+        };
+
+        let provider, signer, userAddress;
+
+        // Connect wallet
+        document.getElementById('connectBtn').addEventListener('click', async () => {
+            try {
+                if (typeof window.ethereum === 'undefined') {
+                    alert('Please install MetaMask or another Web3 wallet!');
+                    return;
+                }
+
+                // Request account access
+                const accounts = await window.ethereum.request({ 
+                    method: 'eth_requestAccounts' 
+                });
+
+                userAddress = accounts[0];
+                
+                // Display connected wallet
+                document.getElementById('walletAddress').textContent = 
+                    userAddress.slice(0, 6) + '...' + userAddress.slice(-4);
+                document.getElementById('walletInfo').style.display = 'block';
+                document.getElementById('connectBtn').textContent = 'Connected ✓';
+                document.getElementById('connectBtn').disabled = true;
+
+                // Enable action buttons
+                document.querySelectorAll('.btn').forEach(btn => {
+                    if (btn.id !== 'connectBtn') btn.disabled = false;
+                });
+
+                // Switch to Hedera Testnet if needed
+                await switchToHederaTestnet();
+                
+                console.log('Connected to:', userAddress);
+            } catch (error) {
+                console.error('Error connecting wallet:', error);
+                alert('Failed to connect wallet: ' + error.message);
+            }
+        });
+
+        // Switch to Hedera Testnet
+        async function switchToHederaTestnet() {
+            try {
+                await window.ethereum.request({
+                    method: 'wallet_switchEthereumChain',
+                    params: [{ chainId: '0x128' }], // 296 in hex
+                });
+            } catch (error) {
+                // Chain not added, add it
+                if (error.code === 4902) {
+                    await window.ethereum.request({
+                        method: 'wallet_addEthereumChain',
+                        params: [{
+                            chainId: '0x128',
+                            chainName: 'Hedera Testnet',
+                            rpcUrls: ['https://testnet.hashio.io/api'],
+                            nativeCurrency: {
+                                name: 'HBAR',
+                                symbol: 'HBAR',
+                                decimals: 18
+                            },
+                            blockExplorerUrls: ['https://hashscan.io/testnet']
+                        }]
+                    });
+                }
+            }
+        }
+
+        // Handle deposit
+        async function handleDeposit() {
+            const token = document.getElementById('depositToken').value;
+            const amount = document.getElementById('depositAmount').value;
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+
+            console.log('Depositing:', amount, token);
+            alert('Deposit functionality will be implemented with ethers.js/viem');
+            
+            // Implementation example:
+            // const vault = new ethers.Contract(CONTRACTS.vault, VAULT_ABI, signer);
+            // const tx = await vault.deposit(tokenAddress, ethers.parseEther(amount));
+            // await tx.wait();
+        }
+
+        // Handle withdraw
+        async function handleWithdraw() {
+            const token = document.getElementById('withdrawToken').value;
+            const amount = document.getElementById('withdrawAmount').value;
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+
+            console.log('Withdrawing:', amount, token);
+            alert('Withdraw functionality will be implemented with ethers.js/viem');
+        }
+
+        // Handle bridge
+        async function handleBridge() {
+            const chain = document.getElementById('destChain').value;
+            const amount = document.getElementById('bridgeAmount').value;
+            
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount');
+                return;
+            }
+
+            console.log('Bridging to chain:', chain, 'amount:', amount);
+            alert('Bridge functionality will be implemented with ethers.js/viem');
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            console.log('HederaYield Protocol Dashboard Loaded');
+            console.log('Contract Addresses:', CONTRACTS);
+        });
+    </script>
+</body>
+</html>
+
