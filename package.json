@@ -1,0 +1,47 @@
+{
+  "name": "hardhat-bounty",
+  "version": "1.0.0",
+  "description": "HederaYield Protocol - Cross-Chain Yield Aggregation with Multi-Oracle Integration",
+  "type": "module",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:coverage": "hardhat coverage",
+    "deploy": "hardhat run scripts/deploy.ts --network testnet",
+    "deploy:mainnet": "hardhat run scripts/deploy.ts --network mainnet",
+    "deploy:previewnet": "hardhat run scripts/deploy.ts --network previewnet",
+    "configure": "hardhat run scripts/configure.ts --network testnet",
+    "interact": "hardhat run scripts/interact.ts --network testnet",
+    "check-balance": "hardhat run scripts/check-balance.ts --network testnet",
+    "check-network": "hardhat run scripts/check-network.ts --network testnet",
+    "verify": "hardhat verify --network testnet",
+    "clean": "hardhat clean"
+  },
+  "keywords": [
+    "hedera",
+    "defi",
+    "yield-aggregation",
+    "cross-chain",
+    "oracles",
+    "chainlink",
+    "pyth",
+    "supra",
+    "ccip",
+    "layerzero",
+    "hts"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.0.3",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.0",
+    "@types/chai": "^5.2.3",
+    "@types/node": "^22.18.12",
+    "chai": "^6.2.0",
+    "dotenv": "^17.2.3",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "hardhat": "^3.0.9",
+    "typescript": "~5.8.0",
+    "viem": "^2.38.3"
+  }
+}
